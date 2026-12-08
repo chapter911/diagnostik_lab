@@ -3,8 +3,7 @@
 namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
-use CodeIgniter\Format\JSONFormatter;
-use CodeIgniter\Format\XMLFormatter;
+use CodeIgniter\Format\FormatterInterface;
 
 class Format extends BaseConfig
 {
@@ -21,9 +20,9 @@ class Format extends BaseConfig
      * These formats are only checked when the data passed to the respond()
      * method is an array.
      *
-     * @var list<string>
+     * @var string[]
      */
-    public array $supportedResponseFormats = [
+    public $supportedResponseFormats = [
         'application/json',
         'application/xml', // machine-readable XML
         'text/xml', // human-readable XML
@@ -40,10 +39,10 @@ class Format extends BaseConfig
      *
      * @var array<string, string>
      */
-    public array $formatters = [
-        'application/json' => JSONFormatter::class,
-        'application/xml'  => XMLFormatter::class,
-        'text/xml'         => XMLFormatter::class,
+    public $formatters = [
+        'application/json' => 'CodeIgniter\Format\JSONFormatter',
+        'application/xml'  => 'CodeIgniter\Format\XMLFormatter',
+        'text/xml'         => 'CodeIgniter\Format\XMLFormatter',
     ];
 
     /**
@@ -56,18 +55,21 @@ class Format extends BaseConfig
      *
      * @var array<string, int>
      */
-    public array $formatterOptions = [
+    public $formatterOptions = [
         'application/json' => JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES,
         'application/xml'  => 0,
         'text/xml'         => 0,
     ];
 
     /**
-     * --------------------------------------------------------------------------
-     * Maximum depth for JSON encoding.
-     * --------------------------------------------------------------------------
+     * A Factory method to return the appropriate formatter for the given mime type.
      *
-     * This value determines how deep the JSON encoder will traverse nested structures.
+     * @return FormatterInterface
+     *
+     * @deprecated This is an alias of `\CodeIgniter\Format\Format::getFormatter`. Use that instead.
      */
-    public int $jsonEncodeDepth = 512;
+    public function getFormatter(string $mime)
+    {
+        return Services::format()->getFormatter($mime);
+    }
 }

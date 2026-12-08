@@ -153,7 +153,7 @@
 
 <?= $this->section('scripts') ?>
 <script>
-    const photos = <?= json_encode(array_map(static fn ($p) => base_url($p['file_path']), $item['photos'])) ?>;
+    const photos = <?= json_encode(array_map(static function ($p) { return base_url($p['file_path']); }, $item['photos'])) ?>;
     const itemTitle = <?= json_encode($item['judul']) ?>;
     let currentPhotoIdx = 0;
 

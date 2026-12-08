@@ -3,7 +3,11 @@
 <?= $this->section('header_actions') ?>
 <div class="d-flex gap-2 justify-content-sm-end flex-wrap">
     <?php if (has_access('katalog', 'export')): ?>
-        <?php $qs = http_build_query(array_filter($filters, static fn ($v) => $v !== '' && $v !== null && $v !== false)); ?>
+        <?php
+        $qs = http_build_query(array_filter($filters, static function ($v) {
+            return $v !== '' && $v !== null && $v !== false;
+        }));
+        ?>
         <a href="<?= base_url('katalog/export') . ($qs ? '?' . $qs : '') ?>" class="btn btn-success btn-sm">
             <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
         </a>

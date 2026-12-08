@@ -4,10 +4,11 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 
 ---
 
-## 1. Instalasi & Menjalankan Lokal
+## 1. Instalasi & Menjalankan Lokal / Server
 
-1. Pastikan **PHP 8.1+** (dengan ekstensi `intl`, `mbstring`, `mysqli`, `gd`, `zip`) dan **MySQL** sudah aktif.
-2. Buat database MySQL bernama `diagnostik_ci4` dan sesuaikan konfigurasi di file `.env`.
+1. Pastikan **PHP 7.3+** (termasuk **PHP 7.3.33**, dengan ekstensi `intl`, `mbstring`, `mysqli`, `gd`, `zip`) dan **MySQL** sudah aktif.
+2. Instal dependensi: `composer install --no-dev --optimize-autoloader` (sudah terkunci untuk `codeigniter4/framework 4.1.9` & `phpoffice/phpspreadsheet 1.25.2`).
+3. Buat database MySQL bernama `diagnostik_ci4` dan sesuaikan konfigurasi di file `.env`.
 3. Jalankan migration dan seeder:
    ```bash
    php spark migrate

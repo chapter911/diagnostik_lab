@@ -7,10 +7,8 @@
  | In development, we want to show as many errors as possible to help
  | make sure they don't make it to production. And save us hours of
  | painful debugging.
- |
- | If you set 'display_errors' to '1', CI4's detailed error report will show.
  */
-error_reporting(E_ALL);
+error_reporting(-1);
 ini_set('display_errors', '1');
 
 /*
@@ -21,9 +19,7 @@ ini_set('display_errors', '1');
  | backtraces along with the other error information. If you would
  | prefer to not see this, set this value to false.
  */
-if (! defined('SHOW_DEBUG_BACKTRACE')) {
-    define('SHOW_DEBUG_BACKTRACE', true);
-}
+defined('SHOW_DEBUG_BACKTRACE') || define('SHOW_DEBUG_BACKTRACE', true);
 
 /*
  |--------------------------------------------------------------------------
@@ -33,6 +29,4 @@ if (! defined('SHOW_DEBUG_BACKTRACE')) {
  | the system. This will control whether Kint is loaded, and a few other
  | items. It can always be used within your own application too.
  */
-if (! defined('CI_DEBUG')) {
-    define('CI_DEBUG', true);
-}
+defined('CI_DEBUG') || define('CI_DEBUG', true);

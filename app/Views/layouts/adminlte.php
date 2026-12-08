@@ -117,7 +117,7 @@
                     $currentUri   = trim(uri_string(), '/');
                     foreach ($sidebarMenus as $menu):
                         $menuUrl  = trim($menu['url'], '/');
-                        $isActive = ($currentUri === $menuUrl || str_starts_with($currentUri, $menuUrl . '/'));
+                        $isActive = ($currentUri === $menuUrl || strpos($currentUri, $menuUrl . '/') === 0);
                     ?>
                         <li class="nav-item">
                             <a href="<?= base_url($menuUrl) ?>" class="nav-link <?= $isActive ? 'active' : '' ?>">

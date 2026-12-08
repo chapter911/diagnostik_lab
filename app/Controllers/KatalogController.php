@@ -242,7 +242,9 @@ class KatalogController extends BaseController
             }
         }
 
-        $remainingExisting = array_filter($item['photos'], static fn ($p) => !in_array((int) $p['id'], $deletePhotoIds, true));
+        $remainingExisting = array_filter($item['photos'], static function ($p) use ($deletePhotoIds) {
+            return !in_array((int) $p['id'], $deletePhotoIds, true);
+        });
         $totalAfter        = count($remainingExisting) + count($validFiles);
 
         if ($totalAfter < 1 || $totalAfter > 5) {

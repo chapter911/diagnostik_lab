@@ -20,25 +20,10 @@ class Encryption extends BaseConfig
      * If you use the Encryption class you must set an encryption key (seed).
      * You need to ensure it is long enough for the cipher and mode you plan to use.
      * See the user guide for more info.
+     *
+     * @var string
      */
-    public string $key = '';
-
-    /**
-     * --------------------------------------------------------------------------
-     * Previous Encryption Keys
-     * --------------------------------------------------------------------------
-     *
-     * When rotating encryption keys, add old keys here to maintain ability
-     * to decrypt data encrypted with previous keys. Encryption always uses
-     * the current $key. Decryption tries current key first, then falls back
-     * to previous keys if decryption fails.
-     *
-     * In .env file, use comma-separated string:
-     *   encryption.previousKeys = hex2bin:9be8c64fcea509867...,hex2bin:3f5a1d8e9c2b7a4f6...
-     *
-     * @var list<string>|string
-     */
-    public array|string $previousKeys = '';
+    public $key = '';
 
     /**
      * --------------------------------------------------------------------------
@@ -50,8 +35,10 @@ class Encryption extends BaseConfig
      * Available drivers:
      * - OpenSSL
      * - Sodium
+     *
+     * @var string
      */
-    public string $driver = 'OpenSSL';
+    public $driver = 'OpenSSL';
 
     /**
      * --------------------------------------------------------------------------
@@ -62,8 +49,10 @@ class Encryption extends BaseConfig
      * before it is encrypted. This value should be greater than zero.
      *
      * See the user guide for more information on padding.
+     *
+     * @var int
      */
-    public int $blockSize = 16;
+    public $blockSize = 16;
 
     /**
      * --------------------------------------------------------------------------
@@ -71,39 +60,8 @@ class Encryption extends BaseConfig
      * --------------------------------------------------------------------------
      *
      * HMAC digest to use, e.g. 'SHA512' or 'SHA256'. Default value is 'SHA512'.
-     */
-    public string $digest = 'SHA512';
-
-    /**
-     * Whether the cipher-text should be raw. If set to false, then it will be base64 encoded.
-     * This setting is only used by OpenSSLHandler.
      *
-     * Set to false for CI3 Encryption compatibility.
+     * @var string
      */
-    public bool $rawData = true;
-
-    /**
-     * Encryption key info.
-     * This setting is only used by OpenSSLHandler.
-     *
-     * Set to 'encryption' for CI3 Encryption compatibility.
-     */
-    public string $encryptKeyInfo = '';
-
-    /**
-     * Authentication key info.
-     * This setting is only used by OpenSSLHandler.
-     *
-     * Set to 'authentication' for CI3 Encryption compatibility.
-     */
-    public string $authKeyInfo = '';
-
-    /**
-     * Cipher to use.
-     * This setting is only used by OpenSSLHandler.
-     *
-     * Set to 'AES-128-CBC' to decrypt encrypted data that encrypted
-     * by CI3 Encryption default configuration.
-     */
-    public string $cipher = 'AES-256-CTR';
+    public $digest = 'SHA512';
 }

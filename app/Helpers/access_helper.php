@@ -81,7 +81,9 @@ if (!function_exists('get_sidebar_menus')) {
             }
         }
 
-        usort($menus, static fn ($a, $b) => $a['urutan'] <=> $b['urutan']);
+        usort($menus, static function ($a, $b) {
+            return $a['urutan'] <=> $b['urutan'];
+        });
 
         return $menus;
     }
@@ -90,24 +92,33 @@ if (!function_exists('get_sidebar_menus')) {
 if (!function_exists('kondisi_badge')) {
     function kondisi_badge(string $kondisi): string
     {
-        return match ($kondisi) {
-            'Baik'         => '<span class="badge text-bg-success"><i class="bi bi-check-circle me-1"></i>Baik</span>',
-            'Rusak Ringan' => '<span class="badge text-bg-warning"><i class="bi bi-exclamation-triangle me-1"></i>Rusak Ringan</span>',
-            'Rusak Berat'  => '<span class="badge text-bg-danger"><i class="bi bi-x-octagon me-1"></i>Rusak Berat</span>',
-            'Perawatan'    => '<span class="badge text-bg-info"><i class="bi bi-tools me-1"></i>Perawatan</span>',
-            default        => '<span class="badge text-bg-secondary">' . esc($kondisi) . '</span>',
-        };
+        switch ($kondisi) {
+            case 'Baik':
+                return '<span class="badge text-bg-success"><i class="bi bi-check-circle me-1"></i>Baik</span>';
+            case 'Rusak Ringan':
+                return '<span class="badge text-bg-warning"><i class="bi bi-exclamation-triangle me-1"></i>Rusak Ringan</span>';
+            case 'Rusak Berat':
+                return '<span class="badge text-bg-danger"><i class="bi bi-x-octagon me-1"></i>Rusak Berat</span>';
+            case 'Perawatan':
+                return '<span class="badge text-bg-info"><i class="bi bi-tools me-1"></i>Perawatan</span>';
+            default:
+                return '<span class="badge text-bg-secondary">' . esc($kondisi) . '</span>';
+        }
     }
 }
 
 if (!function_exists('approval_badge')) {
     function approval_badge(string $status): string
     {
-        return match ($status) {
-            'approved' => '<span class="badge text-bg-success"><i class="bi bi-patch-check-fill me-1"></i>Disetujui</span>',
-            'pending'  => '<span class="badge text-bg-warning"><i class="bi bi-hourglass-split me-1"></i>Menunggu Approval</span>',
-            'rejected' => '<span class="badge text-bg-danger"><i class="bi bi-slash-circle me-1"></i>Ditolak</span>',
-            default    => '<span class="badge text-bg-secondary">' . esc($status) . '</span>',
-        };
+        switch ($status) {
+            case 'approved':
+                return '<span class="badge text-bg-success"><i class="bi bi-patch-check-fill me-1"></i>Disetujui</span>';
+            case 'pending':
+                return '<span class="badge text-bg-warning"><i class="bi bi-hourglass-split me-1"></i>Menunggu Approval</span>';
+            case 'rejected':
+                return '<span class="badge text-bg-danger"><i class="bi bi-slash-circle me-1"></i>Ditolak</span>';
+            default:
+                return '<span class="badge text-bg-secondary">' . esc($status) . '</span>';
+        }
     }
 }

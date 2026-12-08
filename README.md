@@ -1,6 +1,6 @@
 # diagnostik_lab
 
-Aplikasi **Laboratorium Peralatan Diagnostik** berbasis **CodeIgniter 4** dan **AdminLTE 4 (Bootstrap 5)** dengan tema default **Dark Mode + Toggle Light/Dark**, **MySQL**, serta manajemen hak akses dinamis berbasis tabel **`menu_akses`**.
+Aplikasi **Laboratorium Peralatan Diagnostik** berbasis **CodeIgniter 4.1.9** (kompatibel **PHP 7.3+**) dan **AdminLTE 4 (Bootstrap 5)** dengan tema default **Dark Mode + Toggle Light/Dark**, **MySQL**, serta manajemen hak akses dinamis berbasis tabel **`menu_akses`**.
 
 ## Fitur Utama
 - **Autentikasi Terpadu**: Login menggunakan Username (Admin/Laboran) atau NIM (Mahasiswa) + Ubah Password.
