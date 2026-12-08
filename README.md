@@ -3,7 +3,7 @@
 Aplikasi **Laboratorium Peralatan Diagnostik** berbasis **CodeIgniter 4.1.9** (kompatibel **PHP 7.3+**) dan **AdminLTE 4 (Bootstrap 5)** dengan tema default **Dark Mode + Toggle Light/Dark**, **MySQL**, serta manajemen hak akses dinamis berbasis tabel **`menu_akses`**.
 
 ## Fitur Utama
-- **Autentikasi Terpadu**: Login menggunakan Username (Admin/Laboran) atau NIM (Mahasiswa) + Ubah Password.
+- **Autentikasi Terpadu**: Login menggunakan Username (Administrator) atau NIM (Mahasiswa) + Ubah Password.
 - **Dashboard Ringkasan**: KPI inventaris, grafik distribusi kategori & kondisi alat (Chart.js), serta daftar item terbaru.
 - **Katalog Peralatan**: Grid katalog, pencarian & filter (Kategori, Kondisi, Status Approval), CRUD multi-foto (1–5 foto + pilih thumbnail), galeri detail & **Lightbox Modal**, alur **Approval/Reject**, dan **Export Excel (`.xlsx`)**.
 - **Master Kategori Alat**: CRUD kategori peralatan laboratorium.

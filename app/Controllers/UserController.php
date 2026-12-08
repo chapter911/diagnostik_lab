@@ -25,8 +25,8 @@ class UserController extends BaseController
 
         return view('users/index', [
             'title'        => 'Kelola Pengguna',
-            'pageTitle'    => 'Kelola Pengguna (Admin & Staf)',
-            'pageSubtitle' => 'Manajemen akun administrator, laboran, dan staf non-mahasiswa.',
+            'pageTitle'    => 'Kelola Pengguna (Administrator)',
+            'pageSubtitle' => 'Manajemen akun administrator dan pengelola aplikasi.',
             'users'        => $users,
             'roles'        => $roles,
         ]);

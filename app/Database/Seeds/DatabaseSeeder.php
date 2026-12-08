@@ -21,14 +21,6 @@ class DatabaseSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'nama_role'  => 'Laboran',
-                'slug'       => 'laboran',
-                'deskripsi'  => 'Mengelola data katalog peralatan dan kategori (item baru memerlukan approval Admin).',
-                'is_active'  => 1,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
                 'nama_role'  => 'Mahasiswa',
                 'slug'       => 'mahasiswa',
                 'deskripsi'  => 'Akses melihat dashboard ringkasan dan katalog peralatan diagnostik yang sudah disetujui.',
@@ -86,15 +78,6 @@ class DatabaseSeeder extends Seeder
                 'roles'      => [1, 1, 1, 1, 0, 0, 0],
                 'menu_akses' => [1, 1, 1, 1, 0, 0, 0],
             ],
-            'laboran' => [
-                'dashboard'  => [1, 0, 0, 0, 0, 0, 0],
-                'katalog'    => [1, 1, 1, 0, 0, 0, 1],
-                'kategori'   => [1, 1, 1, 0, 0, 0, 0],
-                'mahasiswa'  => [1, 0, 0, 0, 0, 0, 1],
-                'users'      => [0, 0, 0, 0, 0, 0, 0],
-                'roles'      => [0, 0, 0, 0, 0, 0, 0],
-                'menu_akses' => [0, 0, 0, 0, 0, 0, 0],
-            ],
             'mahasiswa' => [
                 'dashboard'  => [1, 0, 0, 0, 0, 0, 0],
                 'katalog'    => [1, 0, 0, 0, 0, 0, 0],
@@ -135,7 +118,7 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 4. Seed Users (Admin, Laboran, Mahasiswa)
+        // 4. Seed Users (Administrator & Mahasiswa)
         $usersData = [
             [
                 'role_id'       => $roleIds['admin'],
@@ -146,19 +129,6 @@ class DatabaseSeeder extends Seeder
                 'jurusan'       => null,
                 'angkatan'      => null,
                 'password_hash' => password_hash('admin123', PASSWORD_DEFAULT),
-                'is_active'     => 1,
-                'created_at'    => $now,
-                'updated_at'    => $now,
-            ],
-            [
-                'role_id'       => $roleIds['laboran'],
-                'username'      => 'laboran',
-                'nim'           => null,
-                'nama'          => 'Budi Santoso, S.T.',
-                'email'         => 'laboran@diagnostik.lab',
-                'jurusan'       => null,
-                'angkatan'      => null,
-                'password_hash' => password_hash('laboran123', PASSWORD_DEFAULT),
                 'is_active'     => 1,
                 'created_at'    => $now,
                 'updated_at'    => $now,
@@ -191,8 +161,7 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
-        $adminUserId   = null;
-        $laboranUserId = null;
+        $adminUserId = null;
         foreach ($usersData as $u) {
             $builder = $this->db->table('users');
             if ($u['username'] !== null) {
@@ -210,8 +179,6 @@ class DatabaseSeeder extends Seeder
 
             if ($u['username'] === 'admin') {
                 $adminUserId = $id;
-            } elseif ($u['username'] === 'laboran') {
-                $laboranUserId = $id;
             }
         }
 
@@ -280,7 +247,7 @@ class DatabaseSeeder extends Seeder
                 'status_approval' => 'pending',
                 'approved_by'     => null,
                 'approved_at'     => null,
-                'created_by'      => $laboranUserId,
+                'created_by'      => $adminUserId,
                 'photos'          => [
                     ['file' => 'sample_osc_1.png', 'label' => 'Oscilloscope 100MHz - Panel Kontrol', 'bg' => [180, 83, 9]],
                 ],

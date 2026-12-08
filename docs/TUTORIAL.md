@@ -27,7 +27,6 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 | Role | Identifier (Username / NIM) | Password | Hak Akses Utama |
 | :--- | :--- | :--- | :--- |
 | **Administrator** | `admin` | `admin123` | Akses penuh seluruh modul, approval katalog, kelola user, role, & `menu_akses`. |
-| **Laboran** | `laboran` | `laboran123` | Lihat dashboard, input & edit katalog (status awal `pending`), kelola kategori, export data. |
 | **Mahasiswa** | `2024001` | `mhs123` | Lihat dashboard ringkasan, lihat katalog peralatan yang sudah `approved`, & ubah password. |
 
 ---
@@ -48,7 +47,7 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 2. **Input Item Baru (`/katalog/create`)**:
    - Isi informasi alat dan tarik/pilih **1 hingga 5 foto** (PNG, JPG, JPEG, WEBP, maks 5 MB/foto).
    - Klik **Jadikan Thumbnail** pada salah satu foto untuk menjadikannya gambar sampul utama.
-   - Jika akun memiliki izin `approval`, item langsung berstatus **Disetujui**. Jika tidak (misal Laboran), item masuk status **Menunggu Approval**.
+   - Jika akun memiliki izin `approval`, item langsung berstatus **Disetujui**. Jika tidak memiliki izin `approval`, item masuk status **Menunggu Approval**.
 3. **Detail & Lightbox (`/katalog/detail/{id}`)**:
    - Klik thumbnail kecil untuk mengganti foto utama, atau klik foto utama / tombol **Perbesar** untuk membuka **Lightbox Modal** (mendukung tombol panah keyboard `←` / `→`).
    - Pengelola dengan izin `approval` dapat menyetujui (**Approve**) atau menolak (**Reject**) item beserta catatan.
@@ -63,6 +62,6 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 - **Export Excel**: Unduh seluruh data mahasiswa ke file `.xlsx`.
 
 ### F. Manajemen Pengguna, Role & Hak Akses Menu (`/users`, `/roles`, `/menu-akses`)
-- **Kelola Pengguna**: Tambah/edit akun non-mahasiswa (Admin, Laboran, atau role kustom lainnya).
+- **Kelola Pengguna**: Tambah/edit akun administrator atau role non-mahasiswa lainnya.
 - **Kelola Role**: Tambah role baru (otomatis menginisialisasi baris default pada tabel `menu_akses`).
 - **Hak Akses Menu (`/menu-akses`)**: Pilih role, lalu centang izin `View`, `Add`, `Edit`, `Delete`, `Approval`, `Import`, dan `Export` per menu. Perubahan langsung berlaku pada sidebar, tombol aksi, maupun proteksi route backend.

@@ -6,7 +6,7 @@
         <div class="text-center mb-4">
             <div class="login-brand-badge mx-auto mb-3">🔬</div>
             <h3 class="fw-bold mb-1" style="font-family: var(--font-heading);">Selamat Datang</h3>
-            <p class="text-body-secondary small mb-0">Masuk menggunakan Username (Admin/Laboran) atau NIM (Mahasiswa)</p>
+            <p class="text-body-secondary small mb-0">Masuk menggunakan Username (Administrator) atau NIM (Mahasiswa)</p>
         </div>
 
         <form method="POST" action="<?= base_url('login') ?>">
@@ -15,7 +15,7 @@
                 <label for="identifier" class="form-label fw-semibold">Username / NIM</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
-                    <input type="text" id="identifier" name="identifier" class="form-control" value="<?= esc(old('identifier')) ?>" placeholder="Contoh: admin, laboran, atau 2024001" required autofocus>
+                    <input type="text" id="identifier" name="identifier" class="form-control" value="<?= esc(old('identifier')) ?>" placeholder="Contoh: admin atau 2024001" required autofocus>
                 </div>
             </div>
 
@@ -45,9 +45,6 @@
             <div class="d-grid gap-2">
                 <button type="button" class="btn btn-sm btn-outline-danger text-start demo-chip" onclick="fillDemo('admin', 'admin123')">
                     <strong>👑 Admin:</strong> <code>admin</code> <span class="text-body-secondary ms-1">• Sandi: admin123</span>
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-warning text-start demo-chip" onclick="fillDemo('laboran', 'laboran123')">
-                    <strong>🧪 Laboran:</strong> <code>laboran</code> <span class="text-body-secondary ms-1">• Sandi: laboran123</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-info text-start demo-chip" onclick="fillDemo('2024001', 'mhs123')">
                     <strong>🎓 Mahasiswa:</strong> <code>2024001</code> <span class="text-body-secondary ms-1">• Sandi: mhs123</span>

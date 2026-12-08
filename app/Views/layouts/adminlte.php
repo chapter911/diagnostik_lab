@@ -69,7 +69,7 @@
                 <?php $user = current_user(); ?>
                 <li class="nav-item dropdown user-menu">
                     <a href="#" class="nav-link dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
-                        <span class="badge <?= ($user['role_slug'] === 'admin') ? 'text-bg-danger' : (($user['role_slug'] === 'laboran') ? 'text-bg-warning' : 'text-bg-info') ?>">
+                        <span class="badge <?= ($user['role_slug'] === 'admin') ? 'text-bg-danger' : 'text-bg-info' ?>">
                             <?= esc($user['role_name'] ?? 'User') ?>
                         </span>
                         <span class="d-none d-md-inline fw-semibold"><?= esc($user['nama'] ?? '-') ?></span>
