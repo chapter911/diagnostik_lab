@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Blokir akses langsung ke file & folder sensitif
+    RewriteRule ^(\.env|composer\.(json|lock)|spark|builds|phpunit\.dist\.xml) - [F,L]
+    RewriteRule ^(app|writable|vendor|tests|docs)/ - [F,L]
+
+    # Arahkan semua request ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
