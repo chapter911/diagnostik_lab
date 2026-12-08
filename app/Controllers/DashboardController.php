@@ -31,23 +31,6 @@ class DashboardController extends BaseController
         $totalFoto    = $fotoModel->countAllResults();
         $totalMhs     = $mhsRoleId ? $userModel->where('role_id', $mhsRoleId)->countAllResults() : 0;
 
-        // Distribution by Category
-        $db         = \Config\Database::connect();
-        $catBuilder = $db->table('kategori_alat')
-            ->select('kategori_alat.nama_kategori, COUNT(katalog.id) as total')
-            ->join('katalog', 'katalog.kategori_id = kategori_alat.id' . (!$canManage ? " AND katalog.status_approval = 'approved'" : ''), 'left')
-            ->groupBy('kategori_alat.id')
-            ->orderBy('total', 'DESC');
-        $kategoriStats = $catBuilder->get()->getResultArray();
-
-        // Distribution by Kondisi
-        $kondisiBuilder = $db->table('katalog')
-            ->select('kondisi, COUNT(id) as total');
-        if (!$canManage) {
-            $kondisiBuilder->where('status_approval', 'approved');
-        }
-        $kondisiStats = $kondisiBuilder->groupBy('kondisi')->get()->getResultArray();
-
         // Recent Katalog
         $recentItems = $katalogModel->getCatalogList([
             'only_approved' => !$canManage,
@@ -63,8 +46,6 @@ class DashboardController extends BaseController
             'totalFoto'     => $totalFoto,
             'totalMhs'      => $totalMhs,
             'totalKategori' => $kategoriModel->countAllResults(),
-            'kategoriStats' => $kategoriStats,
-            'kondisiStats'  => $kondisiStats,
             'recentItems'   => $recentItems,
             'canManage'     => $canManage,
         ]);

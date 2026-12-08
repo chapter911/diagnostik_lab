@@ -52,32 +52,6 @@
     </div>
 </div>
 
-<!-- Charts Row -->
-<div class="row g-3 mb-4">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100">
-            <div class="card-header">
-                <h5 class="card-title mb-0"><i class="bi bi-bar-chart-fill me-2"></i>Distribusi Peralatan per Kategori</h5>
-            </div>
-            <div class="card-body">
-                <canvas id="kategoriChart" height="140"></canvas>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100">
-            <div class="card-header">
-                <h5 class="card-title mb-0"><i class="bi bi-pie-chart-fill me-2"></i>Ringkasan Kondisi Peralatan</h5>
-            </div>
-            <div class="card-body d-flex align-items-center justify-content-center">
-                <div style="max-width: 280px; width: 100%;">
-                    <canvas id="kondisiChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Recent Catalog Items -->
 <div class="card shadow-sm">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -124,50 +98,4 @@
         <?php endif; ?>
     </div>
 </div>
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-<script>
-    const kategoriLabels = <?= json_encode(array_column($kategoriStats, 'nama_kategori')) ?>;
-    const kategoriTotals = <?= json_encode(array_map('intval', array_column($kategoriStats, 'total'))) ?>;
-
-    new Chart(document.getElementById('kategoriChart'), {
-        type: 'bar',
-        data: {
-            labels: kategoriLabels,
-            datasets: [{
-                label: 'Jumlah Peralatan',
-                data: kategoriTotals,
-                backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'],
-                borderRadius: 6
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 1 } }
-            }
-        }
-    });
-
-    const kondisiLabels = <?= json_encode(array_column($kondisiStats, 'kondisi')) ?>;
-    const kondisiTotals = <?= json_encode(array_map('intval', array_column($kondisiStats, 'total'))) ?>;
-
-    new Chart(document.getElementById('kondisiChart'), {
-        type: 'doughnut',
-        data: {
-            labels: kondisiLabels.length ? kondisiLabels : ['Belum ada data'],
-            datasets: [{
-                data: kondisiTotals.length ? kondisiTotals : [1],
-                backgroundColor: ['#198754', '#ffc107', '#dc3545', '#0dcaf0']
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { legend: { position: 'bottom' } }
-        }
-    });
-</script>
 <?= $this->endSection() ?>

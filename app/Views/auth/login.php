@@ -34,32 +34,6 @@
                 <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Aplikasi
             </button>
         </form>
-
-        <hr class="my-4">
-
-        <div>
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="small fw-semibold text-body-secondary">Akun Demo Pengujian:</span>
-                <span class="badge text-bg-secondary">Klik untuk mengisi</span>
-            </div>
-            <div class="d-grid gap-2">
-                <button type="button" class="btn btn-sm btn-outline-danger text-start demo-chip" onclick="fillDemo('admin', 'admin123')">
-                    <strong>👑 Admin:</strong> <code>admin</code> <span class="text-body-secondary ms-1">• Sandi: admin123</span>
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-info text-start demo-chip" onclick="fillDemo('2024001', 'mhs123')">
-                    <strong>🎓 Mahasiswa:</strong> <code>2024001</code> <span class="text-body-secondary ms-1">• Sandi: mhs123</span>
-                </button>
-            </div>
-        </div>
     </div>
 </div>
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script>
-    function fillDemo(id, pwd) {
-        document.getElementById('identifier').value = id;
-        document.getElementById('password').value = pwd;
-    }
-</script>
 <?= $this->endSection() ?>

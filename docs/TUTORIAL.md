@@ -39,8 +39,7 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 - Klik tombol **Light / Dark** di kanan atas navbar untuk mengganti tema kapan saja. Pilihan tema otomatis tersimpan di browser (`localStorage`).
 
 ### B. Dashboard Ringkasan (`/dashboard`)
-- Menampilkan kartu statistik: **Total Item Katalog**, **Total Foto Dokumentasi**, **Total Mahasiswa**, dan **Menunggu Approval**.
-- Grafik batang distribusi peralatan per **Kategori** dan grafik donat berdasarkan **Kondisi** (`Baik`, `Rusak Ringan`, `Rusak Berat`, `Perawatan`).
+- Menampilkan kartu statistik: **Total Item Katalog**, **Total Foto Dokumentasi**, **Total Mahasiswa**, dan **Menunggu Approval**, serta daftar **Item Katalog Terbaru**.
 
 ### C. Katalog Peralatan (`/katalog`)
 1. **Pencarian & Filter**: Cari berdasarkan judul/kode/lokasi/deskripsi serta filter Kategori, Kondisi, dan Status Approval.
