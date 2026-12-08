@@ -58,14 +58,6 @@ $routes->group('katalog', static function ($routes) {
     $routes->get('export', 'KatalogController::exportExcel', ['filter' => 'permission:katalog,export']);
 });
 
-// Master Kategori Alat
-$routes->group('kategori', static function ($routes) {
-    $routes->get('/', 'KategoriController::index', ['filter' => 'permission:kategori,view']);
-    $routes->post('store', 'KategoriController::store', ['filter' => 'permission:kategori,add']);
-    $routes->post('update/(:num)', 'KategoriController::update/$1', ['filter' => 'permission:kategori,edit']);
-    $routes->post('delete/(:num)', 'KategoriController::delete/$1', ['filter' => 'permission:kategori,delete']);
-});
-
 // Kelola Mahasiswa
 $routes->group('mahasiswa', static function ($routes) {
     $routes->get('/', 'MahasiswaController::index', ['filter' => 'permission:mahasiswa,view']);

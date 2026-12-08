@@ -4,7 +4,6 @@ namespace App\Controllers;
 
 use App\Models\KatalogFotoModel;
 use App\Models\KatalogModel;
-use App\Models\KategoriAlatModel;
 use App\Models\RoleModel;
 use App\Models\UserModel;
 
@@ -12,11 +11,10 @@ class DashboardController extends BaseController
 {
     public function index()
     {
-        $katalogModel  = new KatalogModel();
-        $fotoModel     = new KatalogFotoModel();
-        $kategoriModel = new KategoriAlatModel();
-        $userModel     = new UserModel();
-        $roleModel     = new RoleModel();
+        $katalogModel = new KatalogModel();
+        $fotoModel    = new KatalogFotoModel();
+        $userModel    = new UserModel();
+        $roleModel    = new RoleModel();
 
         $mhsRole    = $roleModel->where('slug', 'mahasiswa')->first();
         $mhsRoleId  = $mhsRole['id'] ?? 0;
@@ -31,23 +29,21 @@ class DashboardController extends BaseController
         $totalFoto    = $fotoModel->countAllResults();
         $totalMhs     = $mhsRoleId ? $userModel->where('role_id', $mhsRoleId)->countAllResults() : 0;
 
-        // Recent Katalog
         $recentItems = $katalogModel->getCatalogList([
             'only_approved' => !$canManage,
         ]);
         $recentItems = array_slice($recentItems, 0, 6);
 
         return view('dashboard/index', [
-            'title'         => 'Dashboard',
-            'pageTitle'     => 'Dashboard Laboratorium',
-            'pageSubtitle'  => 'Ringkasan inventaris peralatan diagnostik, foto dokumentasi, dan pengguna.',
-            'totalKatalog'  => $totalKatalog,
-            'totalPending'  => $totalPending,
-            'totalFoto'     => $totalFoto,
-            'totalMhs'      => $totalMhs,
-            'totalKategori' => $kategoriModel->countAllResults(),
-            'recentItems'   => $recentItems,
-            'canManage'     => $canManage,
+            'title'        => 'Dashboard',
+            'pageTitle'    => 'Dashboard Laboratorium',
+            'pageSubtitle' => 'Ringkasan inventaris peralatan diagnostik, foto dokumentasi, dan pengguna.',
+            'totalKatalog' => $totalKatalog,
+            'totalPending' => $totalPending,
+            'totalFoto'    => $totalFoto,
+            'totalMhs'     => $totalMhs,
+            'recentItems'  => $recentItems,
+            'canManage'    => $canManage,
         ]);
     }
 }

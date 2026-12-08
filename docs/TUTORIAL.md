@@ -42,9 +42,9 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
 - Menampilkan kartu statistik: **Total Item Katalog**, **Total Foto Dokumentasi**, **Total Mahasiswa**, dan **Menunggu Approval**, serta daftar **Item Katalog Terbaru**.
 
 ### C. Katalog Peralatan (`/katalog`)
-1. **Pencarian & Filter**: Cari berdasarkan judul/kode/lokasi/deskripsi serta filter Kategori, Kondisi, dan Status Approval.
+1. **Pencarian & Filter**: Cari berdasarkan judul/deskripsi serta filter Status Approval (khusus pengelola).
 2. **Input Item Baru (`/katalog/create`)**:
-   - Isi informasi alat dan tarik/pilih **1 hingga 5 foto** (PNG, JPG, JPEG, WEBP, maks 5 MB/foto).
+   - Isi **Judul Item Katalog**, **Deskripsi Lengkap**, dan tarik/pilih **1 hingga 5 foto** (PNG, JPG, JPEG, WEBP, maks 5 MB/foto).
    - Klik **Jadikan Thumbnail** pada salah satu foto untuk menjadikannya gambar sampul utama.
    - Jika akun memiliki izin `approval`, item langsung berstatus **Disetujui**. Jika tidak memiliki izin `approval`, item masuk status **Menunggu Approval**.
 3. **Detail & Lightbox (`/katalog/detail/{id}`)**:
@@ -52,15 +52,12 @@ Aplikasi ini dibangun ulang menggunakan **CodeIgniter 4**, **AdminLTE 4 (Bootstr
    - Pengelola dengan izin `approval` dapat menyetujui (**Approve**) atau menolak (**Reject**) item beserta catatan.
 4. **Export Excel**: Klik **Export Excel** untuk mengunduh daftar katalog sesuai filter aktif dalam format `.xlsx`.
 
-### D. Master Kategori Alat (`/kategori`)
-- Kelola kode, nama, dan deskripsi kategori peralatan melalui modal Tambah/Edit.
-
-### E. Kelola Mahasiswa & Import/Export Excel (`/mahasiswa`)
+### D. Kelola Mahasiswa & Import/Export Excel (`/mahasiswa`)
 - **Tambah/Edit/Hapus**: Kelola data mahasiswa (`NIM`, `Nama`, `Jurusan`, `Angkatan`, `Email`, `Password`). Saat edit, kosongkan password jika tidak ingin mereset kata sandi.
 - **Import Excel**: Klik **Import Excel** → unduh template `.xlsx` → isi data → unggah kembali. NIM yang sudah terdaftar otomatis dilewati.
 - **Export Excel**: Unduh seluruh data mahasiswa ke file `.xlsx`.
 
-### F. Manajemen Pengguna, Role & Hak Akses Menu (`/users`, `/roles`, `/menu-akses`)
+### E. Manajemen Pengguna, Role & Hak Akses Menu (`/users`, `/roles`, `/menu-akses`)
 - **Kelola Pengguna**: Tambah/edit akun administrator atau role non-mahasiswa lainnya.
 - **Kelola Role**: Tambah role baru (otomatis menginisialisasi baris default pada tabel `menu_akses`).
 - **Hak Akses Menu (`/menu-akses`)**: Pilih role, lalu centang izin `View`, `Add`, `Edit`, `Delete`, `Approval`, `Import`, dan `Export` per menu. Perubahan langsung berlaku pada sidebar, tombol aksi, maupun proteksi route backend.

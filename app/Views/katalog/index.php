@@ -25,32 +25,12 @@
 <div class="card shadow-sm mb-4">
     <div class="card-body">
         <form method="GET" action="<?= base_url('katalog') ?>" class="row g-2 align-items-end">
-            <div class="col-md-4">
+            <div class="<?= $canManage ? 'col-md-7' : 'col-md-9' ?>">
                 <label class="form-label small fw-semibold mb-1">Kata Kunci</label>
-                <input type="text" name="q" class="form-control form-control-sm" value="<?= esc($filters['q'] ?? '') ?>" placeholder="Cari judul, kode alat, lokasi, atau deskripsi...">
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold mb-1">Kategori</label>
-                <select name="kategori_id" class="form-select form-select-sm">
-                    <option value="">Semua Kategori</option>
-                    <?php foreach ($kategoris as $kat): ?>
-                        <option value="<?= $kat['id'] ?>" <?= ((string) ($filters['kategori_id'] ?? '') === (string) $kat['id']) ? 'selected' : '' ?>>
-                            <?= esc($kat['nama_kategori']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold mb-1">Kondisi</label>
-                <select name="kondisi" class="form-select form-select-sm">
-                    <option value="">Semua Kondisi</option>
-                    <?php foreach ($kondisiOptions as $k): ?>
-                        <option value="<?= esc($k) ?>" <?= (($filters['kondisi'] ?? '') === $k) ? 'selected' : '' ?>><?= esc($k) ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <input type="text" name="q" class="form-control form-control-sm" value="<?= esc($filters['q'] ?? '') ?>" placeholder="Cari judul atau deskripsi...">
             </div>
             <?php if ($canManage): ?>
-                <div class="col-md-2">
+                <div class="col-md-3">
                     <label class="form-label small fw-semibold mb-1">Status Approval</label>
                     <select name="status_approval" class="form-select form-select-sm">
                         <option value="">Semua Status</option>
@@ -60,7 +40,7 @@
                     </select>
                 </div>
             <?php endif; ?>
-            <div class="col-md-2 d-flex gap-1">
+            <div class="<?= $canManage ? 'col-md-2' : 'col-md-3' ?> d-flex gap-1">
                 <button type="submit" class="btn btn-primary btn-sm flex-grow-1"><i class="bi bi-search me-1"></i> Cari</button>
                 <a href="<?= base_url('katalog') ?>" class="btn btn-outline-secondary btn-sm" title="Reset Filter"><i class="bi bi-arrow-counterclockwise"></i></a>
             </div>
@@ -75,14 +55,14 @@
             <i class="bi bi-box-seam display-4 text-body-secondary d-block mb-3"></i>
             <h5 class="fw-bold">Item Katalog Tidak Ditemukan</h5>
             <p class="text-body-secondary mb-3">
-                <?php if (!empty($filters['q']) || !empty($filters['kategori_id']) || !empty($filters['kondisi']) || !empty($filters['status_approval'])): ?>
+                <?php if (!empty($filters['q']) || !empty($filters['status_approval'])): ?>
                     Tidak ada item katalog yang sesuai dengan filter pencarian Anda.
                 <?php else: ?>
                     Belum ada data peralatan diagnostik pada katalog.
                 <?php endif; ?>
             </p>
             <div class="d-flex justify-content-center gap-2">
-                <?php if (!empty($filters['q']) || !empty($filters['kategori_id']) || !empty($filters['kondisi']) || !empty($filters['status_approval'])): ?>
+                <?php if (!empty($filters['q']) || !empty($filters['status_approval'])): ?>
                     <a href="<?= base_url('katalog') ?>" class="btn btn-outline-secondary btn-sm">Tampilkan Semua Item</a>
                 <?php endif; ?>
                 <?php if (has_access('katalog', 'add')): ?>
@@ -107,24 +87,14 @@
                         <span class="katalog-photo-count"><i class="bi bi-camera me-1"></i><?= (int) $item['photo_count'] ?> Foto</span>
                     </a>
                     <div class="card-body d-flex flex-column">
-                        <div class="d-flex flex-wrap gap-1 mb-2">
-                            <span class="badge text-bg-secondary"><?= esc($item['nama_kategori'] ?? 'Umum') ?></span>
-                            <?= kondisi_badge($item['kondisi']) ?>
-                            <?php if ($canManage): ?>
-                                <?= approval_badge($item['status_approval']) ?>
-                            <?php endif; ?>
-                        </div>
-                        <h6 class="fw-bold mb-1">
+                        <?php if ($canManage): ?>
+                            <div class="mb-2"><?= approval_badge($item['status_approval']) ?></div>
+                        <?php endif; ?>
+                        <h6 class="fw-bold mb-2">
                             <a href="<?= base_url('katalog/detail/' . $item['id']) ?>" class="text-decoration-none text-reset">
                                 <?= esc($item['judul']) ?>
                             </a>
                         </h6>
-                        <div class="small text-body-secondary mb-2">
-                            <code><?= esc($item['kode_alat']) ?></code>
-                            <?php if (!empty($item['lokasi'])): ?>
-                                <span class="ms-1">• <i class="bi bi-geo-alt"></i> <?= esc($item['lokasi']) ?></span>
-                            <?php endif; ?>
-                        </div>
                         <p class="small text-body-secondary katalog-desc-clamp mb-3"><?= esc($item['deskripsi']) ?></p>
 
                         <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center gap-1">

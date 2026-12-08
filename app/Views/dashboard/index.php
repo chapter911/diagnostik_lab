@@ -80,14 +80,12 @@
                                 <span class="katalog-photo-count"><i class="bi bi-camera me-1"></i><?= (int) $item['photo_count'] ?> Foto</span>
                             </div>
                             <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-1 gap-1 flex-wrap">
-                                    <span class="badge text-bg-secondary"><?= esc($item['nama_kategori'] ?? 'Umum') ?></span>
-                                    <?= kondisi_badge($item['kondisi']) ?>
-                                </div>
+                                <?php if ($canManage): ?>
+                                    <div class="mb-2"><?= approval_badge($item['status_approval']) ?></div>
+                                <?php endif; ?>
                                 <h6 class="fw-bold mb-1"><?= esc($item['judul']) ?></h6>
                                 <p class="small text-body-secondary katalog-desc-clamp mb-3"><?= esc($item['deskripsi']) ?></p>
-                                <div class="mt-auto d-flex justify-content-between align-items-center">
-                                    <small class="text-body-secondary"><code><?= esc($item['kode_alat']) ?></code></small>
+                                <div class="mt-auto d-flex justify-content-end">
                                     <a href="<?= base_url('katalog/detail/' . $item['id']) ?>" class="btn btn-sm btn-outline-primary">Detail</a>
                                 </div>
                             </div>

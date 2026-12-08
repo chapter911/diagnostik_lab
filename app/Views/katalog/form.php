@@ -17,46 +17,14 @@ $existingPhotos = $isEdit ? ($item['photos'] ?? []) : [];
         <?= csrf_field() ?>
         <div class="card-body">
             <div class="row g-3">
-                <div class="col-md-4">
-                    <label for="kode_alat" class="form-label fw-semibold">Kode Alat</label>
-                    <input type="text" id="kode_alat" name="kode_alat" class="form-control" value="<?= esc(old('kode_alat', $item['kode_alat'] ?? '')) ?>" placeholder="Otomatis jika dikosongkan">
-                    <div class="form-text">Contoh: LAB-DIAG-002 (opsional, otomatis dibuat jika kosong).</div>
-                </div>
-
-                <div class="col-md-8">
+                <div class="col-12">
                     <label for="judul" class="form-label fw-semibold">Judul Item Katalog <span class="text-danger">*</span></label>
-                    <input type="text" id="judul" name="judul" class="form-control" value="<?= esc(old('judul', $item['judul'] ?? '')) ?>" placeholder="Contoh: Elektrokardiograf 12-Lead Digital" required>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="kategori_id" class="form-label fw-semibold">Kategori Alat</label>
-                    <select id="kategori_id" name="kategori_id" class="form-select">
-                        <option value="">-- Pilih Kategori --</option>
-                        <?php foreach ($kategoris as $kat): ?>
-                            <option value="<?= $kat['id'] ?>" <?= ((string) old('kategori_id', $item['kategori_id'] ?? '') === (string) $kat['id']) ? 'selected' : '' ?>>
-                                <?= esc($kat['kode_kategori']) ?> — <?= esc($kat['nama_kategori']) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="lokasi" class="form-label fw-semibold">Lokasi Penempatan</label>
-                    <input type="text" id="lokasi" name="lokasi" class="form-control" value="<?= esc(old('lokasi', $item['lokasi'] ?? '')) ?>" placeholder="Contoh: Ruang Lab Diagnostik A-101">
-                </div>
-
-                <div class="col-md-4">
-                    <label for="kondisi" class="form-label fw-semibold">Kondisi Alat <span class="text-danger">*</span></label>
-                    <select id="kondisi" name="kondisi" class="form-select" required>
-                        <?php foreach ($kondisiOptions as $k): ?>
-                            <option value="<?= esc($k) ?>" <?= (old('kondisi', $item['kondisi'] ?? 'Baik') === $k) ? 'selected' : '' ?>><?= esc($k) ?></option>
-                        <?php endforeach; ?>
-                    </select>
+                    <input type="text" id="judul" name="judul" class="form-control" value="<?= esc(old('judul', $item['judul'] ?? '')) ?>" placeholder="Contoh: Elektrokardiograf 12-Lead Digital" required autofocus>
                 </div>
 
                 <div class="col-12">
                     <label for="deskripsi" class="form-label fw-semibold">Deskripsi Lengkap <span class="text-danger">*</span></label>
-                    <textarea id="deskripsi" name="deskripsi" rows="5" class="form-control" placeholder="Tuliskan spesifikasi detail, kondisi, dan catatan teknis peralatan..." required><?= esc(old('deskripsi', $item['deskripsi'] ?? '')) ?></textarea>
+                    <textarea id="deskripsi" name="deskripsi" rows="5" class="form-control" placeholder="Tuliskan spesifikasi detail, kondisi, dan lokasi penempatan aset..." required><?= esc(old('deskripsi', $item['deskripsi'] ?? '')) ?></textarea>
                 </div>
 
                 <!-- Existing Photos (Edit Mode) -->

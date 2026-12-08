@@ -4,25 +4,18 @@ namespace App\Controllers;
 
 use App\Models\KatalogFotoModel;
 use App\Models\KatalogModel;
-use App\Models\KategoriAlatModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class KatalogController extends BaseController
 {
-    private const KONDISI_OPTIONS = ['Baik', 'Rusak Ringan', 'Rusak Berat', 'Perawatan'];
-
     public function index()
     {
-        $katalogModel  = new KatalogModel();
-        $kategoriModel = new KategoriAlatModel();
-
-        $canManage = has_access('katalog', 'add') || has_access('katalog', 'edit') || has_access('katalog', 'approval');
+        $katalogModel = new KatalogModel();
+        $canManage    = has_access('katalog', 'add') || has_access('katalog', 'edit') || has_access('katalog', 'approval');
 
         $filters = [
             'q'               => trim((string) $this->request->getGet('q')),
-            'kategori_id'     => $this->request->getGet('kategori_id'),
-            'kondisi'         => $this->request->getGet('kondisi'),
             'status_approval' => $this->request->getGet('status_approval'),
             'only_approved'   => !$canManage,
         ];
@@ -30,14 +23,12 @@ class KatalogController extends BaseController
         $items = $katalogModel->getCatalogList($filters);
 
         return view('katalog/index', [
-            'title'          => 'Daftar Katalog',
-            'pageTitle'      => 'Daftar Item Katalog',
-            'pageSubtitle'   => 'Jelajahi inventaris peralatan laboratorium diagnostik terkini.',
-            'items'          => $items,
-            'kategoris'      => $kategoriModel->orderBy('nama_kategori', 'ASC')->findAll(),
-            'kondisiOptions' => self::KONDISI_OPTIONS,
-            'filters'        => $filters,
-            'canManage'      => $canManage,
+            'title'        => 'Daftar Katalog',
+            'pageTitle'    => 'Daftar Item Katalog',
+            'pageSubtitle' => 'Jelajahi inventaris peralatan laboratorium diagnostik terkini.',
+            'items'        => $items,
+            'filters'      => $filters,
+            'canManage'    => $canManage,
         ]);
     }
 
@@ -65,16 +56,12 @@ class KatalogController extends BaseController
 
     public function create()
     {
-        $kategoriModel = new KategoriAlatModel();
-
         return view('katalog/form', [
-            'title'          => 'Input Item Katalog Baru',
-            'pageTitle'      => 'Input Item Katalog Baru',
-            'pageSubtitle'   => 'Masukkan detail aset baru beserta foto dokumentasi (minimal 1, maksimal 5).',
-            'mode'           => 'create',
-            'item'           => null,
-            'kategoris'      => $kategoriModel->orderBy('nama_kategori', 'ASC')->findAll(),
-            'kondisiOptions' => self::KONDISI_OPTIONS,
+            'title'        => 'Input Item Katalog Baru',
+            'pageTitle'    => 'Input Item Katalog Baru',
+            'pageSubtitle' => 'Masukkan detail aset baru beserta foto dokumentasi (minimal 1, maksimal 5).',
+            'mode'         => 'create',
+            'item'         => null,
         ]);
     }
 
@@ -83,16 +70,15 @@ class KatalogController extends BaseController
         $rules = [
             'judul'     => 'required|min_length[3]|max_length[200]',
             'deskripsi' => 'required|min_length[5]',
-            'kondisi'   => 'required|in_list[Baik,Rusak Ringan,Rusak Berat,Perawatan]',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors())->with('error', 'Periksa kembali input form Anda.');
         }
 
-        $files         = $this->request->getFileMultiple('photos');
-        $validFiles    = [];
-        $allowedMimes  = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+        $files        = $this->request->getFileMultiple('photos');
+        $validFiles   = [];
+        $allowedMimes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
 
         if (is_array($files)) {
             foreach ($files as $file) {
@@ -115,24 +101,11 @@ class KatalogController extends BaseController
         $katalogModel = new KatalogModel();
         $fotoModel    = new KatalogFotoModel();
 
-        $kodeAlat = trim((string) $this->request->getPost('kode_alat'));
-        if ($kodeAlat === '') {
-            $kodeAlat = 'LAB-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
-        } else {
-            if ($katalogModel->where('kode_alat', $kodeAlat)->first()) {
-                return redirect()->back()->withInput()->with('error', 'Kode alat sudah terdaftar, gunakan kode lain.');
-            }
-        }
-
         $autoApprove = has_access('katalog', 'approval');
         $userId      = current_user()['id'];
 
         $katalogId = $katalogModel->insert([
-            'kode_alat'       => $kodeAlat,
             'judul'           => trim((string) $this->request->getPost('judul')),
-            'kategori_id'     => $this->request->getPost('kategori_id') ?: null,
-            'lokasi'          => trim((string) $this->request->getPost('lokasi')) ?: null,
-            'kondisi'         => $this->request->getPost('kondisi'),
             'deskripsi'       => trim((string) $this->request->getPost('deskripsi')),
             'status_approval' => $autoApprove ? 'approved' : 'pending',
             'approved_by'     => $autoApprove ? $userId : null,
@@ -171,22 +144,19 @@ class KatalogController extends BaseController
 
     public function edit(int $id)
     {
-        $katalogModel  = new KatalogModel();
-        $kategoriModel = new KategoriAlatModel();
-        $item          = $katalogModel->getDetail($id);
+        $katalogModel = new KatalogModel();
+        $item         = $katalogModel->getDetail($id);
 
         if (!$item) {
             return redirect()->to('/katalog')->with('error', 'Item katalog tidak ditemukan.');
         }
 
         return view('katalog/form', [
-            'title'          => 'Edit Item Katalog',
-            'pageTitle'      => 'Edit Item Katalog',
-            'pageSubtitle'   => 'Perbarui detail informasi serta foto dokumentasi aset.',
-            'mode'           => 'edit',
-            'item'           => $item,
-            'kategoris'      => $kategoriModel->orderBy('nama_kategori', 'ASC')->findAll(),
-            'kondisiOptions' => self::KONDISI_OPTIONS,
+            'title'        => 'Edit Item Katalog',
+            'pageTitle'    => 'Edit Item Katalog',
+            'pageSubtitle' => 'Perbarui detail informasi serta foto dokumentasi aset.',
+            'mode'         => 'edit',
+            'item'         => $item,
         ]);
     }
 
@@ -203,27 +173,18 @@ class KatalogController extends BaseController
         $rules = [
             'judul'     => 'required|min_length[3]|max_length[200]',
             'deskripsi' => 'required|min_length[5]',
-            'kondisi'   => 'required|in_list[Baik,Rusak Ringan,Rusak Berat,Perawatan]',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors())->with('error', 'Periksa kembali input form Anda.');
         }
 
-        $kodeAlat = trim((string) $this->request->getPost('kode_alat')) ?: $item['kode_alat'];
-        $dupKode  = $katalogModel->where('kode_alat', $kodeAlat)->where('id !=', $id)->first();
-        if ($dupKode) {
-            return redirect()->back()->withInput()->with('error', 'Kode alat sudah digunakan item lain.');
-        }
-
-        // Handle deleted existing photos
         $deletePhotoIds = $this->request->getPost('delete_photos') ?? [];
         if (!is_array($deletePhotoIds)) {
             $deletePhotoIds = [];
         }
         $deletePhotoIds = array_map('intval', $deletePhotoIds);
 
-        // Handle new uploaded photos
         $files        = $this->request->getFileMultiple('photos');
         $validFiles   = [];
         $allowedMimes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
@@ -245,13 +206,12 @@ class KatalogController extends BaseController
         $remainingExisting = array_filter($item['photos'], static function ($p) use ($deletePhotoIds) {
             return !in_array((int) $p['id'], $deletePhotoIds, true);
         });
-        $totalAfter        = count($remainingExisting) + count($validFiles);
+        $totalAfter = count($remainingExisting) + count($validFiles);
 
         if ($totalAfter < 1 || $totalAfter > 5) {
             return redirect()->back()->withInput()->with('error', 'Total foto dokumentasi harus antara 1 hingga 5 foto.');
         }
 
-        // Delete marked photos from DB & disk
         foreach ($item['photos'] as $p) {
             if (in_array((int) $p['id'], $deletePhotoIds, true)) {
                 $fullPath = FCPATH . $p['file_path'];
@@ -262,7 +222,6 @@ class KatalogController extends BaseController
             }
         }
 
-        // Save new photos
         $uploadDir = FCPATH . 'uploads/katalog';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0775, true);
@@ -281,7 +240,6 @@ class KatalogController extends BaseController
             ]);
         }
 
-        // Update thumbnail selection
         $selectedThumbId = (int) $this->request->getPost('existing_thumbnail_id');
         $allNow          = $fotoModel->where('katalog_id', $id)->orderBy('sort_order', 'ASC')->findAll();
         $hasThumb        = false;
@@ -299,12 +257,8 @@ class KatalogController extends BaseController
         }
 
         $katalogModel->update($id, [
-            'kode_alat'   => $kodeAlat,
-            'judul'       => trim((string) $this->request->getPost('judul')),
-            'kategori_id' => $this->request->getPost('kategori_id') ?: null,
-            'lokasi'      => trim((string) $this->request->getPost('lokasi')) ?: null,
-            'kondisi'     => $this->request->getPost('kondisi'),
-            'deskripsi'   => trim((string) $this->request->getPost('deskripsi')),
+            'judul'     => trim((string) $this->request->getPost('judul')),
+            'deskripsi' => trim((string) $this->request->getPost('deskripsi')),
         ]);
 
         return redirect()->to('/katalog/detail/' . $id)->with('success', 'Perubahan item katalog berhasil disimpan.');
@@ -374,8 +328,6 @@ class KatalogController extends BaseController
         $katalogModel = new KatalogModel();
         $items        = $katalogModel->getCatalogList([
             'q'               => trim((string) $this->request->getGet('q')),
-            'kategori_id'     => $this->request->getGet('kategori_id'),
-            'kondisi'         => $this->request->getGet('kondisi'),
             'status_approval' => $this->request->getGet('status_approval'),
         ]);
 
@@ -383,7 +335,7 @@ class KatalogController extends BaseController
         $sheet       = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Katalog Peralatan');
 
-        $headers = ['No', 'Kode Alat', 'Judul Item', 'Kategori', 'Lokasi', 'Kondisi', 'Status Approval', 'Jumlah Foto', 'Deskripsi'];
+        $headers = ['No', 'Judul Item', 'Status Approval', 'Jumlah Foto', 'Deskripsi', 'Tanggal Dibuat'];
         foreach ($headers as $col => $text) {
             $cell = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col + 1) . '1';
             $sheet->setCellValue($cell, $text);
@@ -393,18 +345,15 @@ class KatalogController extends BaseController
         $rowNum = 2;
         foreach ($items as $idx => $item) {
             $sheet->setCellValue('A' . $rowNum, $idx + 1);
-            $sheet->setCellValue('B' . $rowNum, $item['kode_alat']);
-            $sheet->setCellValue('C' . $rowNum, $item['judul']);
-            $sheet->setCellValue('D' . $rowNum, $item['nama_kategori'] ?? '-');
-            $sheet->setCellValue('E' . $rowNum, $item['lokasi'] ?? '-');
-            $sheet->setCellValue('F' . $rowNum, $item['kondisi']);
-            $sheet->setCellValue('G' . $rowNum, strtoupper($item['status_approval']));
-            $sheet->setCellValue('H' . $rowNum, $item['photo_count']);
-            $sheet->setCellValue('I' . $rowNum, $item['deskripsi']);
+            $sheet->setCellValue('B' . $rowNum, $item['judul']);
+            $sheet->setCellValue('C' . $rowNum, strtoupper($item['status_approval']));
+            $sheet->setCellValue('D' . $rowNum, $item['photo_count']);
+            $sheet->setCellValue('E' . $rowNum, $item['deskripsi']);
+            $sheet->setCellValue('F' . $rowNum, $item['created_at'] ?? '-');
             $rowNum++;
         }
 
-        foreach (range('A', 'I') as $colLetter) {
+        foreach (range('A', 'F') as $colLetter) {
             $sheet->getColumnDimension($colLetter)->setAutoSize(true);
         }
 

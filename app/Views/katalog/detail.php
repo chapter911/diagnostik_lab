@@ -56,23 +56,14 @@
     <div class="col-lg-6">
         <div class="card shadow-sm mb-3">
             <div class="card-body">
-                <div class="d-flex flex-wrap gap-2 mb-2">
-                    <span class="badge text-bg-secondary"><?= esc($item['nama_kategori'] ?? 'Umum') ?></span>
-                    <?= kondisi_badge($item['kondisi']) ?>
+                <div class="mb-2">
                     <?= approval_badge($item['status_approval']) ?>
                 </div>
-                <h4 class="fw-bold mb-2"><?= esc($item['judul']) ?></h4>
-                <div class="small text-body-secondary mb-3">
-                    Kode Aset: <code class="fs-6"><?= esc($item['kode_alat']) ?></code>
-                </div>
+                <h4 class="fw-bold mb-3"><?= esc($item['judul']) ?></h4>
 
                 <table class="table table-sm table-borderless mb-3">
                     <tr>
-                        <td class="text-body-secondary" style="width: 145px;"><i class="bi bi-geo-alt me-1"></i> Lokasi</td>
-                        <td class="fw-semibold">: <?= esc($item['lokasi'] ?: '-') ?></td>
-                    </tr>
-                    <tr>
-                        <td class="text-body-secondary"><i class="bi bi-person me-1"></i> Diinput Oleh</td>
+                        <td class="text-body-secondary" style="width: 145px;"><i class="bi bi-person me-1"></i> Diinput Oleh</td>
                         <td>: <?= esc($item['creator_nama'] ?: '-') ?> (<?= esc($item['created_at'] ?: '-') ?>)</td>
                     </tr>
                     <?php if (!empty($item['approver_nama'])): ?>

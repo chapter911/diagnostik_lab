@@ -45,11 +45,10 @@ class DatabaseSeeder extends Seeder
         $menusData = [
             ['nama_menu' => 'Dashboard', 'slug' => 'dashboard', 'url' => 'dashboard', 'icon' => 'bi bi-speedometer2', 'urutan' => 1],
             ['nama_menu' => 'Katalog Peralatan', 'slug' => 'katalog', 'url' => 'katalog', 'icon' => 'bi bi-grid-3x3-gap-fill', 'urutan' => 2],
-            ['nama_menu' => 'Kategori Alat', 'slug' => 'kategori', 'url' => 'kategori', 'icon' => 'bi bi-tags-fill', 'urutan' => 3],
-            ['nama_menu' => 'Kelola Mahasiswa', 'slug' => 'mahasiswa', 'url' => 'mahasiswa', 'icon' => 'bi bi-mortarboard-fill', 'urutan' => 4],
-            ['nama_menu' => 'Kelola Pengguna', 'slug' => 'users', 'url' => 'users', 'icon' => 'bi bi-people-fill', 'urutan' => 5],
-            ['nama_menu' => 'Kelola Role', 'slug' => 'roles', 'url' => 'roles', 'icon' => 'bi bi-shield-lock-fill', 'urutan' => 6],
-            ['nama_menu' => 'Hak Akses Menu', 'slug' => 'menu_akses', 'url' => 'menu-akses', 'icon' => 'bi bi-key-fill', 'urutan' => 7],
+            ['nama_menu' => 'Kelola Mahasiswa', 'slug' => 'mahasiswa', 'url' => 'mahasiswa', 'icon' => 'bi bi-mortarboard-fill', 'urutan' => 3],
+            ['nama_menu' => 'Kelola Pengguna', 'slug' => 'users', 'url' => 'users', 'icon' => 'bi bi-people-fill', 'urutan' => 4],
+            ['nama_menu' => 'Kelola Role', 'slug' => 'roles', 'url' => 'roles', 'icon' => 'bi bi-shield-lock-fill', 'urutan' => 5],
+            ['nama_menu' => 'Hak Akses Menu', 'slug' => 'menu_akses', 'url' => 'menu-akses', 'icon' => 'bi bi-key-fill', 'urutan' => 6],
         ];
 
         $menuIds = [];
@@ -72,7 +71,6 @@ class DatabaseSeeder extends Seeder
             'admin' => [
                 'dashboard'  => [1, 0, 0, 0, 0, 0, 0],
                 'katalog'    => [1, 1, 1, 1, 1, 1, 1],
-                'kategori'   => [1, 1, 1, 1, 0, 0, 0],
                 'mahasiswa'  => [1, 1, 1, 1, 0, 1, 1],
                 'users'      => [1, 1, 1, 1, 0, 0, 0],
                 'roles'      => [1, 1, 1, 1, 0, 0, 0],
@@ -81,7 +79,6 @@ class DatabaseSeeder extends Seeder
             'mahasiswa' => [
                 'dashboard'  => [1, 0, 0, 0, 0, 0, 0],
                 'katalog'    => [1, 0, 0, 0, 0, 0, 0],
-                'kategori'   => [0, 0, 0, 0, 0, 0, 0],
                 'mahasiswa'  => [0, 0, 0, 0, 0, 0, 0],
                 'users'      => [0, 0, 0, 0, 0, 0, 0],
                 'roles'      => [0, 0, 0, 0, 0, 0, 0],
@@ -182,36 +179,11 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 5. Seed Kategori Alat
-        $kategoriData = [
-            ['kode_kategori' => 'DIAG', 'nama_kategori' => 'Diagnostik Medis', 'deskripsi' => 'Peralatan diagnostik medis seperti EKG, USG, dan Patient Monitor.'],
-            ['kode_kategori' => 'OPTK', 'nama_kategori' => 'Instrumen Optik', 'deskripsi' => 'Mikroskop binokuler, spektrofotometer, dan alat optik laboratorium.'],
-            ['kode_kategori' => 'ELEK', 'nama_kategori' => 'Ukur & Kalibrasi', 'deskripsi' => 'Osiloskop, multimeter presisi, dan simulator kalibrasi alat medis.'],
-            ['kode_kategori' => 'UMUM', 'nama_kategori' => 'Peralatan Lab Umum', 'deskripsi' => 'Centrifuge, inkubator, timbangan analitik, dan peralatan pendukung.'],
-        ];
-
-        $kategoriIds = [];
-        foreach ($kategoriData as $kat) {
-            $existing = $this->db->table('kategori_alat')->where('kode_kategori', $kat['kode_kategori'])->get()->getRowArray();
-            if (!$existing) {
-                $kat['created_at'] = $now;
-                $kat['updated_at'] = $now;
-                $this->db->table('kategori_alat')->insert($kat);
-                $kategoriIds[$kat['kode_kategori']] = (int) $this->db->insertID();
-            } else {
-                $kategoriIds[$kat['kode_kategori']] = (int) $existing['id'];
-            }
-        }
-
-        // 6. Seed Sample Katalog & Placeholder Photos
+        // 5. Seed Sample Katalog & Placeholder Photos
         $sampleKatalog = [
             [
-                'kode_alat'       => 'LAB-DIAG-001',
                 'judul'           => 'Elektrokardiograf (EKG) 12-Lead Digital',
-                'kategori_id'     => $kategoriIds['DIAG'],
-                'lokasi'          => 'Ruang Lab Diagnostik A-101',
-                'kondisi'         => 'Baik',
-                'deskripsi'       => "Alat perekam aktivitas listrik jantung 12-lead dengan layar warna 7 inci dan thermal printer terintegrasi.\n\nSpesifikasi:\n- 12-lead simultaneous acquisition\n- Layar LCD 7\" TFT resolusi tinggi\n- Baterai lithium tahan hingga 4 jam operasional\n- Kalibrasi terakhir: Januari 2026",
+                'deskripsi'       => "Alat perekam aktivitas listrik jantung 12-lead dengan layar warna 7 inci dan thermal printer terintegrasi.\n\nSpesifikasi:\n- 12-lead simultaneous acquisition\n- Layar LCD 7\" TFT resolusi tinggi\n- Baterai lithium tahan hingga 4 jam operasional\n- Lokasi: Ruang Lab Diagnostik A-101",
                 'status_approval' => 'approved',
                 'approved_by'     => $adminUserId,
                 'approved_at'     => $now,
@@ -222,12 +194,8 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'kode_alat'       => 'LAB-OPTK-001',
                 'judul'           => 'Mikroskop Binokuler LED Olympus CX23',
-                'kategori_id'     => $kategoriIds['OPTK'],
-                'lokasi'          => 'Ruang Lab Optik B-204',
-                'kondisi'         => 'Baik',
-                'deskripsi'       => "Mikroskop binokuler ergonomis untuk praktikum hematologi dan mikrobiologi diagnostik.\n\nSpesifikasi:\n- Lensa objektif 4x, 10x, 40x, 100x (oil immersion)\n- Pencahayaan LED hemat daya dengan pengaturan intensitas\n- Mechanical stage presisi tinggi",
+                'deskripsi'       => "Mikroskop binokuler ergonomis untuk praktikum hematologi dan mikrobiologi diagnostik.\n\nSpesifikasi:\n- Lensa objektif 4x, 10x, 40x, 100x (oil immersion)\n- Pencahayaan LED hemat daya dengan pengaturan intensitas\n- Lokasi: Ruang Lab Optik B-204",
                 'status_approval' => 'approved',
                 'approved_by'     => $adminUserId,
                 'approved_at'     => $now,
@@ -238,12 +206,8 @@ class DatabaseSeeder extends Seeder
                 ],
             ],
             [
-                'kode_alat'       => 'LAB-ELEK-001',
                 'judul'           => 'Digital Storage Oscilloscope 100MHz 4-Channel',
-                'kategori_id'     => $kategoriIds['ELEK'],
-                'lokasi'          => 'Ruang Kalibrasi C-102',
-                'kondisi'         => 'Perawatan',
-                'deskripsi'       => "Osiloskop digital 4 kanal untuk analisis sinyal biomedis dan kalibrasi sensor diagnostik.\n\nSpesifikasi:\n- Bandwidth 100MHz, Sample Rate 1 GSa/s\n- Memory depth 24 Mpts\n- Port USB untuk ekspor gelombang CSV/PNG\n- Catatan: Sedang kalibrasi probe kanal 3.",
+                'deskripsi'       => "Osiloskop digital 4 kanal untuk analisis sinyal biomedis dan kalibrasi sensor diagnostik.\n\nSpesifikasi:\n- Bandwidth 100MHz, Sample Rate 1 GSa/s\n- Memory depth 24 Mpts\n- Lokasi: Ruang Kalibrasi C-102",
                 'status_approval' => 'pending',
                 'approved_by'     => null,
                 'approved_at'     => null,
@@ -260,7 +224,7 @@ class DatabaseSeeder extends Seeder
         }
 
         foreach ($sampleKatalog as $item) {
-            $existing = $this->db->table('katalog')->where('kode_alat', $item['kode_alat'])->get()->getRowArray();
+            $existing = $this->db->table('katalog')->where('judul', $item['judul'])->get()->getRowArray();
             if ($existing) {
                 continue;
             }
@@ -275,7 +239,7 @@ class DatabaseSeeder extends Seeder
 
             foreach ($photos as $idx => $p) {
                 $fullPath = $uploadDir . '/' . $p['file'];
-                $this->generatePlaceholderImage($fullPath, $p['label'], $item['kode_alat'], $p['bg']);
+                $this->generatePlaceholderImage($fullPath, $p['label'], $item['judul'], $p['bg']);
 
                 $this->db->table('katalog_foto')->insert([
                     'katalog_id'   => $katalogId,

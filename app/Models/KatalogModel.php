@@ -12,11 +12,7 @@ class KatalogModel extends Model
     protected $returnType       = 'array';
     protected $useTimestamps    = true;
     protected $allowedFields    = [
-        'kode_alat',
         'judul',
-        'kategori_id',
-        'lokasi',
-        'kondisi',
         'deskripsi',
         'status_approval',
         'catatan_approval',
@@ -27,8 +23,7 @@ class KatalogModel extends Model
 
     public function getCatalogList(array $filters = []): array
     {
-        $builder = $this->select('katalog.*, kategori_alat.nama_kategori, kategori_alat.kode_kategori, u_creator.nama as creator_nama, u_approver.nama as approver_nama')
-            ->join('kategori_alat', 'kategori_alat.id = katalog.kategori_id', 'left')
+        $builder = $this->select('katalog.*, u_creator.nama as creator_nama, u_approver.nama as approver_nama')
             ->join('users u_creator', 'u_creator.id = katalog.created_by', 'left')
             ->join('users u_approver', 'u_approver.id = katalog.approved_by', 'left');
 
@@ -37,17 +32,7 @@ class KatalogModel extends Model
             $builder->groupStart()
                 ->like('katalog.judul', $q)
                 ->orLike('katalog.deskripsi', $q)
-                ->orLike('katalog.kode_alat', $q)
-                ->orLike('katalog.lokasi', $q)
             ->groupEnd();
-        }
-
-        if (!empty($filters['kategori_id'])) {
-            $builder->where('katalog.kategori_id', (int) $filters['kategori_id']);
-        }
-
-        if (!empty($filters['kondisi'])) {
-            $builder->where('katalog.kondisi', $filters['kondisi']);
         }
 
         if (!empty($filters['status_approval'])) {
@@ -88,8 +73,7 @@ class KatalogModel extends Model
 
     public function getDetail(int $id): ?array
     {
-        $item = $this->select('katalog.*, kategori_alat.nama_kategori, kategori_alat.kode_kategori, u_creator.nama as creator_nama, u_approver.nama as approver_nama')
-            ->join('kategori_alat', 'kategori_alat.id = katalog.kategori_id', 'left')
+        $item = $this->select('katalog.*, u_creator.nama as creator_nama, u_approver.nama as approver_nama')
             ->join('users u_creator', 'u_creator.id = katalog.created_by', 'left')
             ->join('users u_approver', 'u_approver.id = katalog.approved_by', 'left')
             ->where('katalog.id', $id)

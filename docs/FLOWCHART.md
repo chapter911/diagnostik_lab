@@ -27,7 +27,7 @@ flowchart TD
 flowchart TD
     A["Buka Menu Katalog (/katalog)"] --> B{"Cek menu_akses.can_add"}
     B -- Ya --> C["Buka Form Input Item (/katalog/create)"]
-    C --> D["Isi Kode, Judul, Kategori, Lokasi, Kondisi, Deskripsi"]
+    C --> D["Isi Judul Item & Deskripsi Lengkap"]
     D --> E["Upload 1-5 Foto (PNG/JPG/WEBP) & Pilih Thumbnail"]
     E --> F{"Validasi Input & Jumlah Foto 1..5?"}
     F -- Gagal --> G["Kembali ke Form + Toast Error"]
